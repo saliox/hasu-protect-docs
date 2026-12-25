@@ -22,6 +22,7 @@ seule page HTML, avec le CSS et le JavaScript directement dedans.
 | `assets/` | Les captures d'écran |
 | `sitemap.xml`, `robots.txt` | Référencement |
 | `hasu-client/` | Manifestes de mise à jour du launcher Hasu Client (autre projet) |
+| `rer-a/` | RER A vérifié : prochains passages et annonces douteuses (autre projet) |
 
 Le site fixe une politique de sécurité de contenu (CSP) stricte. Seules exceptions, ajoutées par
 l'habillage : `habillage/hp.js` (même origine), three.js depuis cdnjs et les polices Google Fonts.

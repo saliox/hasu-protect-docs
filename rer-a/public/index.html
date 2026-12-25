@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RER A vérifié</title>
+<meta name="claude:search" content="Tableau des prochains passages du RER A qui signale les annonces douteuses : trains fantômes, attente figée, trous dans le trafic. On choisit sa gare et son sens, on garde ses favoris et on suit les trains sur un plan vertical de la ligne. Bandeau rouge, style signalétique de gare.">
+<meta name="mode" content="direct">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="large">
+    <h1><span class="rond" aria-hidden="true">A</span>RER A vérifié</h1>
+    <p id="releve" role="status">Chargement des passages…</p>
+  </div>
+</header>
+<p id="bandeau" hidden></p>
+<main class="large">
+  <section id="tableau" aria-labelledby="gare-titre">
+    <h2 id="gare-titre" class="cache">Prochains passages</h2>
+    <div class="choix">
+      <label class="cache" for="gare">Gare</label>
+      <select id="gare"></select>
+      <button id="favori" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.1 6.6 20l1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span class="cache">Garder cette gare en favori</span></button>
+    </div>
+    <nav id="favoris" aria-label="Gares favorites"></nav>
+    <div id="sens" role="group" aria-label="Sens">
+      <button type="button" data-sens="est">Vers Boissy et Chessy</button>
+      <button type="button" data-sens="ouest">Vers Saint-Germain, Cergy et Poissy</button>
+    </div>
+    <div id="resume" aria-live="polite"></div>
+    <ol id="passages"></ol>
+    <details>
+      <summary>Comment lire les avis</summary>
+      <dl>
+        <dt>Fiable</dt><dd>L'heure reste cohérente d'un relevé à l'autre. Ce n'est pas une garantie : le site ne voit pas le quai.</dd>
+        <dt>Douteux</dt><dd>L'annonce se contredit : bloquée à 0 min, attente figée, ou train encore attendu à la gare d'avant.</dd>
+        <dt>Fantôme</dt><dd>Le train était annoncé, puis il a disparu alors qu'il devait encore rouler.</dd>
+        <dt>Théorique</dt><dd>C'est l'horaire prévu. Personne ne sait où est ce train.</dd>
+        <dt>À vérifier</dt><dd>Le train vient d'apparaître, il faut deux minutes de recul.</dd>
+      </dl>
+    </details>
+  </section>
+  <section id="plan" aria-labelledby="plan-titre">
+    <h2 id="plan-titre">Les trains sur la ligne</h2>
+    <p id="detail" role="status">Touche une gare pour voir ses passages, ou un train pour savoir où il va.</p>
+    <svg id="carte" viewBox="0 0 372 1130" role="group" aria-label="Plan de la ligne avec la position estimée des trains"></svg>
+  </section>
+</main>
+<footer><div class="large">Positions estimées à partir des horaires, sans GPS. Données : Île-de-France Mobilités (PRIM). Site indépendant, sans lien avec la RATP ni la SNCF.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "rer-a-fiable",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node serveur.mjs",
+    "test": "node --test",
+    "arrets": "node scripts/maj-arrets.mjs"
+  }
+}
