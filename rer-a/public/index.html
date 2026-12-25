@@ -46,8 +46,11 @@
   </section>
   <section id="plan" aria-labelledby="plan-titre">
     <h2 id="plan-titre">Les trains sur la ligne</h2>
-    <p id="detail" role="status">Touche une gare pour voir ses passages, ou un train pour savoir où il va.</p>
-    <svg id="carte" viewBox="0 0 372 1130" role="group" aria-label="Plan de la ligne avec la position estimée des trains"></svg>
+    <p class="aide">À droite, l'attente du prochain train crédible. Touche un train pour savoir où il va.</p>
+    <div id="ouest" class="branches" role="group" aria-label="Branche ouest affichée"></div>
+    <svg id="carte" viewBox="0 0 380 1300" role="group" aria-label="Plan de la ligne avec la position estimée des trains"></svg>
+    <div id="est" class="branches" role="group" aria-label="Branche est affichée"></div>
+    <p id="detail" role="status" hidden></p>
   </section>
 </main>
 <footer><div class="large">Positions estimées à partir des horaires, sans GPS. Données : Île-de-France Mobilités (PRIM). Site indépendant, sans lien avec la RATP ni la SNCF.</div></footer>

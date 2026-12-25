@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { LIGNE } from './public/coeur/ligne.js';
 import { lireSiri } from './public/coeur/lecture.js';
 import { Suivi } from './public/coeur/suivi.js';
@@ -11,9 +12,12 @@ import { Suivi } from './public/coeur/suivi.js';
 const ICI = fileURLToPath(new URL('.', import.meta.url)), PUBLIC = join(ICI, 'public');
 const URL_PRIM = `https://prim.iledefrance-mobilites.fr/marketplace/estimated-timetable?LineRef=${encodeURIComponent(`STIF:Line::${LIGNE}:`)}`;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
-const JOUR = 86400000;
+const JOUR = 86400000, RAPIDE = 30000;
 
-/** Relève PRIM au plus une fois par minute, seulement si quelqu'un regarde, sans dépasser le quota du jour. */
+/**
+ * Relève PRIM toutes les 30 s, seulement si quelqu'un regarde. Une réserve de 30 % du quota est utilisable
+ * dès le début du jour ; le reste se débloque au fil des heures. Réserve vide : le rythme ralentit.
+ */
 export class Collecteur {
   constructor({ cle, arrets, quota = 1000, recuperer = fetch, horloge = Date.now }) {
     Object.assign(this, { cle, arrets, quota, recuperer, horloge });
@@ -32,7 +36,8 @@ export class Collecteur {
     const reste = this.quota - this.faits, finJour = (jour + 1) * JOUR;
     if (reste <= 0) { this.prochain = finJour; this.erreur = 'quota'; return; }
     this.faits++;
-    this.prochain = t + Math.max(60000, (finJour - t) / reste);
+    const debloque = this.quota * (0.3 + 0.7 * (t - jour * JOUR) / JOUR);
+    this.prochain = t + (this.faits < debloque ? RAPIDE : Math.max(RAPIDE, (finJour - t) / reste));
     try {
       const r = await this.recuperer(URL_PRIM, { headers: { accept: 'application/json', ...(this.cle ? { apikey: this.cle } : {}) }, signal: AbortSignal.timeout(20000) });
       if (r.status === 429) { this.prochain = t + 600000; this.erreur = 'quota'; return; }
@@ -48,7 +53,9 @@ export class Collecteur {
     }
   }
   async etat() {
-    await this.actualiser();
+    // Avec un relevé encore récent, on répond tout de suite et on actualise en arrière-plan.
+    const releve = this.actualiser();
+    if (this.suivi.dernier == null || this.horloge() - this.suivi.dernier > 120000) await releve;
     return { ...this.suivi.etat(this.horloge()), erreur: this.erreur, arretsInconnus: this.inconnus.length };
   }
 }
@@ -56,7 +63,9 @@ export class Collecteur {
 export function creerServeur(collecteur) {
   return http.createServer(async (req, res) => {
     const envoyer = (code, type, corps, cache = 'no-cache') => {
-      res.writeHead(code, { 'content-type': `${type}; charset=utf-8`, 'cache-control': cache, 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+      const zip = /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
+      if (zip) corps = gzipSync(corps);
+      res.writeHead(code, { 'content-type': `${type}; charset=utf-8`, 'cache-control': cache, 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', vary: 'accept-encoding', ...(zip ? { 'content-encoding': 'gzip' } : {}),
         'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'" });
       res.end(req.method === 'HEAD' ? undefined : corps);
     };

@@ -40,7 +40,7 @@ button,select{font:inherit;color:inherit;min-height:46px;border:1.5px solid var(
 #passages .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}
 #passages .dest{font-weight:600;font-size:18px}#passages .dest small{font-size:14px;font-weight:400;color:var(--doux)}
 #passages .raison{color:var(--doux);font-size:15px;line-height:1.35}
-#passages .vide{display:block;color:var(--doux)}
+#passages li.vide{display:block;color:var(--doux)}
 .avis{font-weight:700;font-size:15px;white-space:nowrap}
 .fiable{--c:var(--fiable)}.douteux{--c:var(--douteux)}.fantome,.supprime{--c:var(--fantome)}.theorique,.verification{--c:var(--neutre)}
 .avis{color:var(--c)}
@@ -48,21 +48,29 @@ li.fantome .attente,li.supprime .attente{text-decoration:line-through;text-decor
 li.douteux .attente{color:var(--douteux)}
 details{margin-top:18px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 dl{margin:4px 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}dt{font-weight:700}dd{margin:0}
-#detail{margin:0 0 8px;color:var(--doux);min-height:3em}
-#carte{display:block;width:100%;max-width:470px;margin:auto}
-#carte path.voie{fill:none;stroke:var(--ligne);stroke-width:5}
-#carte .gare{cursor:pointer;outline:0}
-#carte .gare circle{fill:var(--fond);stroke:var(--ligne);stroke-width:3}
-#carte .gare text{font-size:13px;fill:var(--encre)}
-#carte .gare[aria-current=true] text{font-weight:700;text-decoration:underline}
-#carte .gare[aria-current=true] circle{fill:var(--encre);stroke:var(--encre)}
-#carte .gare:focus-visible .zone{stroke:var(--encre);stroke-width:2}
-#carte .trou circle.halo{display:block;fill:var(--douteux);stroke:none;opacity:.45}
-#carte .halo{display:none}#carte .zone{fill:transparent}
-#carte .train{cursor:pointer;transition:transform 1s linear}
-#carte .train path{fill:var(--c);stroke:var(--fond);stroke-width:1.5}
-#carte .train.theorique path{fill:var(--fond);stroke:var(--c);stroke-width:2}
-#carte .train.choisi path{stroke:var(--encre);stroke-width:2.5}
+.aide{margin:0 0 12px;color:var(--doux)}
+.branches{display:flex;gap:8px}.branches button{flex:1 1 auto;padding:0 8px;white-space:nowrap}
+.branches [aria-pressed=true]{background:var(--ligne);border-color:var(--ligne);color:#fff;font-weight:700}
+#carte{display:block;width:100%;max-width:520px;margin:6px auto;user-select:none}
+#carte path{fill:none}
+.quai{stroke:var(--ligne);stroke-width:46;stroke-linecap:round}
+.fourche{stroke:var(--ligne);stroke-width:13;stroke-linecap:round;opacity:.4}
+.rail{stroke:#fff;stroke-width:1.5;opacity:.38}
+.gare{cursor:pointer;outline:0}.zone{fill:transparent}
+.gare:hover .zone,.gare[aria-current=true] .zone{fill:var(--voile)}
+.gare:focus-visible .zone{stroke:var(--encre);stroke-width:2.5}
+.arret{fill:#fff}
+.nom{font-size:16.5px;font-weight:600;fill:var(--encre)}
+.gare[aria-current=true] .nom{font-weight:700}
+.delai{font-size:16px;font-weight:700;text-anchor:end;fill:var(--encre);font-variant-numeric:tabular-nums}
+.vide{font-size:13px;font-weight:600;text-anchor:end;fill:var(--douteux)}
+.lettre{font-size:11.5px;font-weight:700;text-anchor:middle}
+.train{cursor:pointer}
+#carte .caisse{fill:#fff;stroke:#4d060b;stroke-width:1.5}#carte .vitre{fill:#24343f}#carte .toit{fill:#c9d3d8}
+#carte .autre .caisse{fill:#f2b9bc}#carte .autre .toit{fill:#d98a8f}
+#carte .douteux .caisse,#carte .supprime .caisse{fill:#ffb020}#carte .douteux .toit{fill:#d98900}
+#carte .theorique .caisse{fill:#4d060b;stroke:#fff;stroke-dasharray:3 2.5}#carte .theorique .toit,#carte .theorique .vitre{fill:none}
+#carte .choisi .caisse{stroke:var(--encre);stroke-width:3.5}.train.choisi{opacity:1}
+#detail{position:sticky;bottom:12px;margin:14px 0 0;padding:14px 16px;border-radius:8px;background:var(--encre);color:var(--fond);line-height:1.4}
 footer{background:var(--voile);padding-block:22px;font-size:15px;color:var(--doux)}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:56px;padding-top:36px}}
-@media(prefers-reduced-motion:reduce){#carte .train{transition:none}}

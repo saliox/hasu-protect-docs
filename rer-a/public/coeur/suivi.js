@@ -107,10 +107,12 @@ export class Suivi {
     if (passe && passe.gare !== suivant.gare) {
       const route = chemin(passe.gare, suivant.gare);
       const durees = route.slice(1).map((g, i) => GARES.get(route[i]).voisins.get(g));
-      let reste = Math.min(1, Math.max(0, (t - passe.heure) / Math.max(1, heure - passe.heure))) * durees.reduce((a, b) => a + b, 0);
+      const echelle = Math.max(1, heure - passe.heure) / durees.reduce((a, b) => a + b, 0);
+      let debut = passe.heure;
       for (let i = 0; i < durees.length; i++) {
-        if (reste <= durees[i]) return { de: route[i], vers: route[i + 1], part: reste / durees[i] };
-        reste -= durees[i];
+        const fin = debut + durees[i] * echelle;
+        if (t <= fin || i === durees.length - 1) return troncon(route[i], route[i + 1], debut, fin, t);
+        debut = fin;
       }
     }
     // Gare précédente inconnue : on recule depuis la prochaine, seulement si le train est tout proche.
@@ -119,7 +121,7 @@ export class Suivi {
       return r[1] === suivant.gare;
     });
     if (!avant || heure - t > avant[1] * MIN) return null;
-    return { de: avant[0], vers: suivant.gare, part: 1 - (heure - t) / (avant[1] * MIN) };
+    return troncon(avant[0], suivant.gare, heure - avant[1] * MIN, heure, t);
   }
 
   /** Vue complète pour l'interface, à l'instant t. */
@@ -152,6 +154,9 @@ export class Suivi {
     return { t, dernier: this.dernier, perime, partiel: this.partiel, gares, trains };
   }
 }
+
+// `debut` et `fin` permettent à l'interface d'animer le train entre deux relevés.
+const troncon = (de, vers, debut, fin, t) => ({ de, vers, debut, fin, part: Math.min(1, Math.max(0, (t - debut) / Math.max(1, fin - debut))) });
 
 /** Premier intervalle anormalement long, comparé au rythme habituel de la gare. */
 export function trouver(passages, t) {

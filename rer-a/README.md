@@ -33,7 +33,8 @@ Démo sans clé : `http://localhost:3000/?demo` (trains inventés, pannes volont
 - `PRIM_QUOTA` : appels par jour autorisés par ta clé (1000 par défaut, à vérifier sur ton compte).
 - `PORT` : 3000 par défaut.
 
-PRIM est interrogé au plus une fois par minute, tous visiteurs confondus, et seulement si quelqu'un regarde.
+PRIM est interrogé toutes les 30 s au mieux, tous visiteurs confondus, et seulement si quelqu'un regarde.
+Le rythme ralentit tout seul quand le quota du jour s'épuise.
 Le mode direct a besoin de ce serveur : GitHub Pages ne suffit pas, il exposerait la clé.
 
 ## Choix et suite

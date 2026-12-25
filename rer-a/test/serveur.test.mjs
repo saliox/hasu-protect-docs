@@ -10,17 +10,23 @@ const faux = (o = {}) => {
   return { c, avancer: (ms) => { t += ms; }, appels: () => appels };
 };
 
-test('dix visiteurs simultanés = un seul appel, puis un par minute au plus', async () => {
+test('dix visiteurs simultanés = un seul appel, puis un toutes les 30 s au plus', async () => {
   const f = faux({ verifier: (u, i) => { assert.match(u, /C01742/); assert.equal(i.headers.apikey, 'k'); } });
   await Promise.all(Array.from({ length: 10 }, () => f.c.etat()));
   assert.equal(f.appels(), 1);
-  f.avancer(30000); await f.c.etat(); assert.equal(f.appels(), 1);
-  f.avancer(60000); await f.c.etat(); assert.equal(f.appels(), 2);
+  f.avancer(20000); await f.c.etat(); assert.equal(f.appels(), 1);
+  f.avancer(15000); await f.c.etat(); assert.equal(f.appels(), 2);
 });
 test('le quota du jour n\'est jamais dépassé', async () => {
   const f = faux({ opts: { quota: 5 } });
   for (let i = 0; i < 960; i++) { await f.c.etat(); f.avancer(60000); }
   assert.ok(f.appels() <= 5);
+});
+test('une journée entière regardée reste couverte jusqu\'au bout', async () => {
+  const f = faux({ opts: { quota: 1000, recuperer: async () => { n++; return { ok: true, status: 200, json: async () => ({ Siri: { ServiceDelivery: {} } }) }; } } }); let n = 0; f.appels = () => n; f.avancer(-8 * 3600000);
+  let dernier = 0, pireAttente = 0, avant = 0;
+  for (let i = 0; i < 8600; i++) { f.c.actualiser(); await f.c.enCours; if (f.appels() !== avant) { pireAttente = Math.max(pireAttente, i - dernier); dernier = i; avant = f.appels(); } f.avancer(10000); }
+  assert.ok(f.appels() <= 1000); assert.ok(pireAttente <= 18, `${pireAttente * 10} s`);
 });
 test('clé refusée et quota atteint sont annoncés', async () => {
   assert.equal((await faux({ status: 401 }).c.etat()).erreur, 'cle');
