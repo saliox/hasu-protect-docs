@@ -1,10 +1,10 @@
 {
   "_lisezMoi": "Manifeste ATTESTÉ des commandes du bot Hasu Protect. Produit UNIQUEMENT par « node .github/check-commands.js --bot <racine du bot> --write », qui lit réellement commands/ et croise son compte avec tools/docs-build.js. Ne le retouche pas à la main : le contrôle .github/check-commands.js compare `commandes.length` à `attestation.nombre` et à stats.json, et une retouche se voit.",
   "attestation": {
-    "attesteLe": "2026-11-28T02:28:13.887Z",
+    "attesteLe": "2026-12-28T16:10:29.989Z",
     "source": "commands/*.js + i18n/fr.json du dépôt du bot, règles d'extraction de tools/docs-build.js",
     "compteConfirmeParLeGenerateur": 276,
-    "changelogDuSite": "6 notes · publiées le 28 novembre 2026 à 03:216 notes · published 28 November 2026, 03:21",
+    "changelogDuSite": "9 notes · publiées depuis le 29 novembre 2026 à 04:48 · mise à jour le 29 novembre 2026 à 12:059 notes · published since 29 November 2026, 04:48 · updated 29 November 2026, 12:05",
     "ordreCategories": [
       "🛡️ Sécurité & Antiraid",
       "🔨 Modération",
