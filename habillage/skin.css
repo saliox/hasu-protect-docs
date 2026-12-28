@@ -267,7 +267,6 @@ h2.cat span[style]{font-family:var(--hp-mono);font-size:.78rem!important;color:v
 #hp-invite .hp-ctas{justify-content:center}
 #hp-invite .hp-h2{font-size:clamp(2.2rem,5vw,4.4rem)}
 #hp-invite p{color:#B9B9CC;max-width:34rem;line-height:1.65;margin:22px 0 0}
-#hp-invite .topgg-badge{margin-top:24px;text-align:center!important}
 
 footer{border-top:1px solid var(--hp-line)!important;background:transparent!important;font-family:var(--hp-mono);font-size:.72rem;color:var(--hp-mut)!important;padding:18px var(--hp-gr) 28px var(--hp-gl)!important;text-align:center}
 .totop{border-radius:12px!important;background:var(--hp-panel2)!important;border:1px solid var(--hp-line2)!important}
@@ -563,16 +562,7 @@ html[lang^="en"] .hp-top .langbtn::before{background:linear-gradient(90deg,#0055
 #hp-invite .hp-perks{margin:14px auto 0;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--hp-mut)}
 /* fin de page : halo central aux couleurs du site (bleu-violet), discret */
 #hp-invite{background:radial-gradient(55% 50% at 50% 38%,rgba(88,101,242,.07),rgba(139,92,246,.03) 45%,transparent 72%)}
-/* top.gg rejoint les liens du créateur (vote + widget), à côté de GitHub : la fin de page s'étale moins */
-.hp-social.topgg{background:#1f1a24;border:1px solid rgba(255,51,102,.45);box-shadow:0 14px 30px -16px rgba(255,51,102,.55)}
-.hp-social.topgg svg{color:#FF3366}
 .hp-maker .links{align-items:center}
-.hp-maker #hp-topgg:empty{display:none}
-.hp-maker #hp-topgg .topgg-badge{margin:0!important;text-align:left!important}
-.hp-maker #hp-topgg img{display:block;height:58px;width:auto;border-radius:10px}
-@media(max-width:620px){.hp-maker #hp-topgg{width:100%;display:flex;justify-content:center}}
-/* carte top.gg à sa taille réelle (image 300 × 140) : réduite, elle devenait illisible */
-.hp-maker #hp-topgg img{width:300px;max-width:100%;height:auto;border-radius:12px;box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
 /* ── lueurs bleues adoucies : moins saturées (plus de bleu Discord vif), moins fortes ── */
 /* fond du site */
 .hp-bg .b1{background:radial-gradient(circle,rgba(92,104,190,.08),rgba(92,104,190,.025) 40%,transparent 68%)}
@@ -591,7 +581,6 @@ html[lang^="en"] .hp-top .langbtn::before{background:linear-gradient(90deg,#0055
 .hp-maker{background:radial-gradient(420px circle at 0 0,rgba(92,104,190,.07),transparent 70%),linear-gradient(180deg,rgba(22,22,30,.75),rgba(10,10,14,.9))}
 .hp-maker .pp{box-shadow:0 0 0 5px rgba(92,104,190,.1),0 14px 30px -20px rgba(0,0,0,.9)}
 .hp-social.discord,.hp-social.discord:hover{box-shadow:0 12px 24px -16px rgba(30,34,80,.9)}
-.hp-social.topgg{box-shadow:0 12px 24px -16px rgba(0,0,0,.9)}
 @keyframes hp-breathe{50%{box-shadow:0 0 22px rgba(92,104,190,.35)}}
 /* contours de mise en avant plus discrets (visite guidée, champ de recherche actif) */
 .tourhl{outline:1.5px solid rgba(150,158,210,.55)!important;outline-offset:3px}

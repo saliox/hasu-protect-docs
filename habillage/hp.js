@@ -25,7 +25,6 @@ new MutationObserver(function(){if(document.documentElement.hasAttribute('data-t
   var links=$('hp-links');
   // état + langue placés APRÈS les liens dans le DOM (et plus seulement à l'écran) : la touche Tab suit l'ordre visible
   if(links){var tb=Q('header .topbtns'),st=$('botstatus'),add=links.querySelector('.hp-btn');if(st)links.insertBefore(st,add);if(tb)links.insertBefore(tb,add);}
-  move('header .topgg-badge','hp-topgg');
   move('.main .quickstart','hp-start-slot');
   move('#gpanel','hp-guardian-slot');move('#gnext','hp-guardian-slot');
   move('.main .changelog','hp-news-slot');

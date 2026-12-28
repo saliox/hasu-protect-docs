@@ -209,3 +209,6 @@ le template local.
     build-votes.js), rapport hebdo en issue chaque lundi
     (`build-report.js` + `weekly.yml`, label `rapport-hebdo`), contrôle
     hebdo des liens externes (`linkcheck.yml`, label `lien-mort`).
+
+**top.gg retiré du site (28/12/2026)** : bouton « Voter », badge et `img-src https://top.gg` ne sont plus à
+reporter dans le template (lots 15, 16 et 17 ci-dessus). `habillage/habiller.js` les enlève à chaque publication.

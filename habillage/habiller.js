@@ -54,6 +54,13 @@ h = h.replace(/(<meta name="theme-color" content=")[^"]*(")/, '$1#07070A$2');
 // 1 ter. hreflang retirés : la langue change dans la même page (JS), ?lang=fr|en ne sont pas de vraies versions
 h = h.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\r?\n?/g, '');
 
+// 1 quater. top.gg retiré du site le 28/12/2026 (demande du propriétaire) : bouton « Voter », badge et hôte d'image.
+// Le bot les remet à chaque régénération, cette passe les enlève. La fiche de la commande +vote reste.
+h = h.replace(/<a class="cta cta-vote"[^>]*>[\s\S]*?<\/a>/g, '')
+  .replace(/[ \t]*<div class="topgg-badge">[\s\S]*?<\/div>\r?\n?/g, '')
+  .replace(cspRe, (m, a, c, z) => a + c.replace(' https://top.gg', '') + z);
+must(!/(?:href|src)="https:\/\/top\.gg/.test(h + end), 'page sans lien top.gg');
+
 // 2. Polices + feuille d'habillage juste avant </head>
 must(/<\/head>/.test(h), '</head>');
 // préchargement des deux polices latines vues dès l'accueil (Inter : texte, Sora : titres) : moins de saut de police

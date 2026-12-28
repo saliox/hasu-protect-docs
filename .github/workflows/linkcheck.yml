@@ -1,5 +1,5 @@
 # Vérificateur de liens : chaque lundi (06:00 UTC), contrôle que les liens externes du site
-# répondent encore (invitation Discord, top.gg, …). Un lien d'invitation mort = zéro conversion
+# répondent encore (invitation Discord, GitHub, …). Un lien d'invitation mort = zéro conversion
 # silencieuse pendant des semaines. En cas d'échec, ouvre/complète une issue (label lien-mort).
 name: Liens externes
 on:
@@ -29,7 +29,7 @@ jobs:
             if [ "$code" -ge 400 ] || [ "$code" = 000 ]; then sleep 3; tester "$u"; fi
             echo "$code  $u"
             if [ "$code" -lt 400 ] && [ "$code" != 000 ]; then continue; fi
-            # Page anti-robot de Cloudflare (top.gg) : le site répond, mais refuse les scripts. Le lien n'est
+            # Page anti-robot de Cloudflare (cas de top.gg, retiré depuis) : le site répond, mais refuse les scripts. Le lien n'est
             # ni vivant ni mort vu d'ici : avertissement, pas échec. Un 404 ou un autre 403 reste un échec.
             if grep -qi '^cf-mitigated: *challenge' entetes.txt; then
               echo "::warning::$u : protégé contre les robots (HTTP $code), à vérifier à la main"
