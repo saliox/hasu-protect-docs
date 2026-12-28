@@ -21,18 +21,25 @@ jobs:
         run: |
           LINKS=$(grep -o 'href="https://[^"]*"' index.html | sed 's/href="//;s/"$//;s/&amp;/\&/g' | sort -u)
           echo "Liens à tester :"; echo "$LINKS"
-          FAILS=""
+          FAILS=""; PROTEGES=""
+          tester() { : > entetes.txt; code=$(curl -sL -D entetes.txt -o /dev/null -w '%{http_code}' --max-time 25 -A "Mozilla/5.0 (linkcheck hasu-protect-docs)" "$1" || true); code="${code:0:3}"; [ -n "$code" ] || code=000; }
           for u in $LINKS; do
-            code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 25 -A "Mozilla/5.0 (linkcheck hasu-protect-docs)" "$u" || true); code="${code:0:3}"; [ -z "$code" ] && code=000
+            tester "$u"
             # 2e essai pour les ratés transitoires
-            if [ "$code" -ge 400 ] || [ "$code" = 000 ]; then
-              sleep 3
-              code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 25 -A "Mozilla/5.0 (linkcheck hasu-protect-docs)" "$u" || true); code="${code:0:3}"; [ -z "$code" ] && code=000
-            fi
+            if [ "$code" -ge 400 ] || [ "$code" = 000 ]; then sleep 3; tester "$u"; fi
             echo "$code  $u"
-            if [ "$code" -ge 400 ] || [ "$code" = 000 ]; then FAILS="$FAILS- \`$u\` → HTTP $code"$'\n'; fi
+            if [ "$code" -lt 400 ] && [ "$code" != 000 ]; then continue; fi
+            # Page anti-robot de Cloudflare (top.gg) : le site répond, mais refuse les scripts. Le lien n'est
+            # ni vivant ni mort vu d'ici : avertissement, pas échec. Un 404 ou un autre 403 reste un échec.
+            if grep -qi '^cf-mitigated: *challenge' entetes.txt; then
+              echo "::warning::$u : protégé contre les robots (HTTP $code), à vérifier à la main"
+              PROTEGES="$PROTEGES $u"; continue
+            fi
+            FAILS="$FAILS- \`$u\` → HTTP $code"$'\n'
           done
-          if [ -z "$FAILS" ]; then echo "Tous les liens répondent ✅"; exit 0; fi
+          if [ -z "$FAILS" ]; then echo "Aucun lien mort ✅${PROTEGES:+ (non vérifiables :$PROTEGES)}"; exit 0; fi
+          # Un essai lancé depuis une branche n'écrit pas dans l'issue de suivi.
+          if [ "$GITHUB_REF" != refs/heads/main ]; then printf '%s' "$FAILS"; exit 1; fi
           gh label create lien-mort --color ED4245 --description "Lien externe du site qui ne répond plus" --force || true
           N=$(gh issue list --label lien-mort --state open --json number --jq '.[0].number')
           BODY="@saliox — le contrôle hebdomadaire a trouvé des liens externes qui ne répondent plus :

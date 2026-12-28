@@ -11,12 +11,19 @@ function block(html) {
   let depth = 0, m; while ((m = re.exec(html))) { depth += m[0] === '</div>' ? -1 : 1; if (!depth) return html.slice(start, re.lastIndex); }
   throw Error('Incomplete changelog');
 }
+// Le changelog publié n'a pas toujours d'entrée « + » ou « - » (aucune le 29/11/2026) : sans ces deux
+// entrées témoins, le test jugeait le contenu du jour au lieu de l'habillage, et bloquait la publication.
+function withMarkers(html) {
+  const open = '<div class="changelog">';
+  assert(html.includes(open), 'changelog block');
+  return html.replace(open, open + ['+', '-'].map(sign => `<details><summary>${sign} <strong>Fixture</strong></summary>Body</details>`).join(''));
+}
 test('the real skin renders autonomous code markers in both languages without changing other summaries', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hasu-changelog-markers-'));
   try {
     const src = path.join(dir, 'input.html'), out = path.join(dir, 'output.html');
     const outside = '<details id="outside-marker-test"><summary>+ <strong>Outside</strong></summary>Body</details>';
-    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/<summary><code>([+-])<\/code> /g, '<summary>$1 ')
+    const html = withMarkers(fs.readFileSync(path.join(root, 'index.html'), 'utf8')).replace(/<summary><code>([+-])<\/code> /g, '<summary>$1 ')
       .replace('</body>', outside + '\n</body>');
     fs.writeFileSync(src, html);
     cp.execFileSync(process.execPath, [path.join(root, 'habillage/habiller.js'), src, out]);
@@ -33,7 +40,7 @@ test('a removal marker is rendered as code while text and command code stay unch
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hasu-changelog-minus-'));
   try {
     const src = path.join(dir, 'input.html'), out = path.join(dir, 'output.html');
-    let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    let html = withMarkers(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
     html = html.replace(/<summary>(?:<code>[+-]<\/code>|[+-]) <strong>/, '<summary>- <strong>');
     const expected = (block(html).match(/<summary>(?:<code>-<\/code>|-) <strong>/g) || []).length;
     fs.writeFileSync(src, html); cp.execFileSync(process.execPath, [path.join(root, 'habillage/habiller.js'), src, out]);
